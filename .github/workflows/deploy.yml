@@ -26,7 +26,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Extract current local site package
-        run: unzip -q Pokrov-1910-GitHub-Pages-Ready-20261127d.zip -d _site
+        run: unzip -q Pokrov-1910-GitHub-Pages-Ready-20261127e.zip -d _site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
