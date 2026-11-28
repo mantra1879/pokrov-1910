@@ -37,7 +37,7 @@ body.comparing .places,body.comparing .north,body.comparing #scene-tools{display
 /* Keep the supplied artwork unchanged; the loading indicator sits over it. */
 .loading{overflow:hidden;background:#d8c9b3;isolation:isolate;padding:0}
 .loading::before,.loading::after{display:none!important;content:none!important;background:none!important;filter:none!important}
-.loading-picture{display:block;width:100%;height:100%;position:relative;z-index:1}.loading-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.loading-picture{display:block;width:100%;height:100%;position:relative;z-index:1}.loading-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .loading-progress{position:absolute;z-index:2;left:clamp(22px,6vw,72px);right:clamp(22px,6vw,72px);bottom:clamp(20px,4vh,34px);height:4px;overflow:hidden;border-radius:999px;background:#4a372b66;box-shadow:0 1px 5px #241c1740}
 .loading-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9e4e33,#d78a46,#f3d7a1);box-shadow:0 0 9px #f3d7a180;animation:loader-fill 8s cubic-bezier(.2,.65,.4,1) forwards}
 @keyframes loader-fill{0%{width:0}72%{width:70%}100%{width:92%}}
