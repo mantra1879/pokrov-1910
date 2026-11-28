@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142424">
+  <title>Покров · 1910 год</title>
+  <meta name="description" content="Прогулка по историческому Покрову: гимназии, присутственные места, земская больница, фотографии зданий и справки с источниками. Приближённая 3D-реконструкция 1910 года.">
+  <link rel="stylesheet" href="./style.css?v=20261128k">
+  <script type="importmap">{"imports":{"three":"./assets/three.module.js","three/addons/":"./assets/"}}</script>
+</head>
+<body>
+<main id="app">
+  <div id="viewport" role="application" aria-label="Трёхмерная модель исторического Покрова" tabindex="0"></div>
+  <div id="labels" aria-label="Здания на карте"></div>
+  <header class="masthead panel">
+    <div class="title-block"><span class="eyebrow">ВЛАДИМИРСКАЯ ГУБЕРНИЯ</span><h1>Покров<span>1910 год</span></h1></div>
+    <div class="header-actions"><button id="archive-button" class="text-button">Планы и фотографии</button><button id="help-button" class="icon-button" aria-label="Управление">?</button></div>
+  </header>
+  <nav class="view-switch panel" aria-label="Режим просмотра"><button data-view="iso" class="active" aria-pressed="true">Изометрия</button><button data-view="orbit" aria-pressed="false">Обзор</button><button data-view="walk" aria-pressed="false">Прогулка</button><button data-view="plan" aria-pressed="false">План</button></nav>
+  <aside class="places panel" aria-label="Узнаваемые места"><div class="panel-heading"><span class="eyebrow">МЕСТА</span><button id="places-toggle" aria-expanded="true" aria-label="Свернуть список мест">−</button></div><div id="places-list"></div><div class="places-note">Нажмите на здание, чтобы рассмотреть его и открыть исторический источник.</div></aside>
+  <div class="right-tools panel"><button id="zoom-in" aria-label="Приблизить">+</button><button id="zoom-out" aria-label="Отдалить">−</button><span></span><button id="reset" aria-label="Вернуться к общему виду">⌂</button><button id="labels-toggle" aria-pressed="true" aria-label="Показать или скрыть подписи">Аа</button><button id="fullscreen" aria-label="Полноэкранный режим">⛶</button></div>
+  <div class="north"><span id="compass-needle">↑</span><b>С</b></div>
+  <section id="detail" class="detail panel" hidden aria-label="Информация об объекте"></section>
+  <aside id="comparison" hidden aria-label="Сравнение модели с фотографией"><button id="compare-close" class="detail-close" aria-label="Закрыть сравнение">×</button><div id="compare-content"></div></aside>
+  <details id="scene-tools" class="panel"><summary>Слои и инструменты</summary><div class="tools-content">
+    <label for="quality">Качество <select id="quality"><option value="low">Экономное</option><option value="balanced" selected>Сбалансированное</option><option value="high">Высокое</option></select></label>
+    <fieldset><legend>Показать в сцене</legend><label><input type="checkbox" data-layer="ordinary" checked> Рядовые дома и огороды</label><label><input type="checkbox" data-layer="fences" checked> Ограды</label><label><input type="checkbox" data-layer="vegetation" checked> Деревья</label><label><input type="checkbox" data-layer="residents" checked> Жители и повозки</label></fieldset>
+    <button id="measure-button" aria-pressed="false">Измерить расстояние</button><button id="save-view">Сохранить этот ракурс</button><div id="saved-views"></div>
+    <p class="tool-note">Измерения — по современной географической привязке. Ракурсы сохраняются в этом браузере.</p>
+  </div></details>
+  <div id="measure-readout" class="panel" hidden role="status"></div><div id="notice" class="panel" hidden role="status"></div>
+  <div id="walk-hint" class="panel" hidden>W A S D / стрелки — идти · перетаскивание — осмотреться · Shift — быстрее</div>
+  <div id="walk-controls" hidden><div class="dpad"><button data-move="forward" aria-label="Идти вперёд">↑</button><button data-move="left" aria-label="Идти влево">←</button><button data-move="back" aria-label="Идти назад">↓</button><button data-move="right" aria-label="Идти вправо">→</button></div></div>
+  <footer class="bottom-panel panel"><div class="time-control"><label for="sun">Время <span id="sun-value">16:00</span></label><input id="sun" type="range" min="7" max="22" step="0.25" value="16" aria-label="Время суток"></div><button id="tour-button" class="tour-button"><span>▷</span> Облёт города</button><button id="life-toggle" class="subtle-button" aria-pressed="true">Движение включено</button></footer>
+  <div class="map-caption"><span id="scale">100 м</span><span class="scale-bar"></span><button id="method-button">Источники и точность модели</button></div>
+  <div id="loading" class="loading" role="status" aria-live="polite">
+    <picture class="loading-picture">
+      <source media="(max-width: 800px)" srcset="./assets/pokrov-loading-screen-mobile.jpg 1x, ./assets/pokrov-loading-screen-mobile-2x.jpg 2x">
+      <img class="loading-art" src="./assets/pokrov-loading-screen.jpg" alt="Покров — 3D-симуляция 1910 года" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="loading-progress" role="progressbar" aria-label="Загрузка симуляции" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+  </div>
+  <div id="error" class="error panel" hidden><h2>Не удалось открыть 3D-сцену</h2><p id="error-message">Для просмотра требуется браузер с поддержкой WebGL 2.</p><button onclick="location.reload()">Повторить</button><button id="error-archive">Открыть планы и фотографии</button></div>
+</main>
+<dialog id="archive-dialog"><div class="dialog-header"><div><span class="eyebrow">АРХИВ И РЕКОНСТРУКЦИЯ</span><h2>Источники Покрова</h2></div><button class="close-dialog" aria-label="Закрыть">×</button></div><div class="archive-tabs"><button data-tab="photos" class="active">Фотографии</button><button data-tab="map">План города</button><button data-tab="method">Точность модели</button></div><div id="archive-content"></div></dialog>
+<dialog id="help-dialog"><div class="dialog-header"><h2>Управление</h2><button class="close-dialog" aria-label="Закрыть">×</button></div><div class="help-content"><p><b>Изометрия.</b> Ортографическая камера: одинаковый масштаб в глубине кадра. Перетаскивание перемещает город, колесо и жест двумя пальцами меняют масштаб.</p><p><b>Слои и инструменты.</b> Здесь можно выбрать качество, скрыть дома, деревья, ограды и жителей, измерить расстояние между двумя точками или сохранить до шести ракурсов. В экономном режиме отключены тени.</p><p><b>Сравнение с фото.</b> Кнопка в карточке показывает модель рядом с фотографией. Справки о Колчине и Корниловой находятся в карточках женской гимназии и доходного дома.</p><p><b>Обзор города.</b> Перетаскивайте одним пальцем или левой кнопкой мыши, чтобы вращать сцену. Колесо мыши или жест двумя пальцами меняют масштаб. Правая кнопка мыши перемещает центр обзора.</p><p><b>Прогулка.</b> W A S D и стрелки перемещают вас по улицам. На телефоне используйте кнопки направления. Перетаскивайте сцену, чтобы повернуть голову. Shift ускоряет движение.</p><p><b>Здания.</b> Нажмите на подпись или выберите место в списке. Откроется карточка с фотографией, историей и оценкой точности.</p><p><b>Вечерние фонари.</b> Переместите время к 20:30–21:00: город погрузится в сумерки, фонари зажгутся. Фонари освещают мостовую и ближайшие фасады во всех режимах качества, включая экономный.</p><p><b>Вид сверху.</b> Показывает расположение улиц. Архивный план доступен в разделе «Планы и фотографии».</p></div></dialog>
+<script type="module" src="./app.js?v=20261128j"></script>
+<script>window.addEventListener('error',function(e){if(e.filename&&e.filename.includes('app.js')){document.getElementById('loading').hidden=true;document.getElementById('error').hidden=false}});window.addEventListener('unhandledrejection',function(e){document.getElementById('loading').hidden=true;document.getElementById('error').hidden=false;console.error(e.reason)})</script>
+</body></html>
