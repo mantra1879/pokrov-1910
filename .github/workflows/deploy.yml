@@ -1,15 +1,19 @@
 name: Deploy Pokrov 1910 to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   deploy:
     environment:
@@ -22,7 +26,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Extract current local site package
-        run: unzip -q Pokrov-1910-GitHub-Pages-Ready-20261128c.zip -d _site
+        run: unzip -q Pokrov-1910-GitHub-Pages-Ready-20261128i.zip -d _site && cp index.html _site/index.html && cp style.css _site/style.css && cp pokrov-loading-screen-mobile-2x.jpg _site/assets/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
